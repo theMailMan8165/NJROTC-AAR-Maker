@@ -6,13 +6,13 @@
 <title>After-Action Report Builder</title>
     <style>
         :root {
-            --navy: #07274b;
-            --blue: #e87524;
-            --bg: #cbc3c2;
+            --navy: #183b63;
+            --blue: #2f6fed;
+            --bg: #f4f6fa;
             --ink: #202733;
-            --muted: #000000;
-            --line: #000000;
-            --card: #edebeb;
+            --muted: #667085;
+            --line: #dce2eb;
+            --card: #fff;
             --green: #18845b;
         }
 
@@ -30,28 +30,29 @@
 
         header {
             background: var(--navy);
-            color:  #e87524;
+            color: #fff;
             padding: 20px max(20px, calc((100vw - 1000px) / 2));
             display: flex;
             align-items: center;
             gap: 14px;
         }
 
+        .brand { min-width: 0; }
+
+        .auth-area { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        #authStatus { font-size: 12px; color: #d9e5f5; }
+        .auth-area .btn { padding: 8px 10px; font-size: 12px; }
+
         .logo {
-            width: 60px;
-            height: 60px;
+            width: 42px;
+            height: 42px;
             border-radius: 12px;
-            background: transparent;
+            background: #fff;
             color: var(--navy);
             display: grid;
             place-items: center;
-            overflow: hidden;
-        }
-        
-        .logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
+            font-size: 23px;
+            font-weight: bold;
         }
 
         header h1 {
@@ -61,7 +62,7 @@
 
         header p {
             margin: 3px 0 0;
-            color: #babcba;
+            color: #d9e5f5;
             font-size: 13px;
         }
 
@@ -91,9 +92,9 @@
             z-index: 100;
             max-height: 260px;
             overflow-y: auto;
-            background: rgb(255, 255, 255);
-            color: #393333;
-            border: 1px solid #040404;
+            background: white;
+            color: #222;
+            border: 1px solid #ccc;
             border-radius: 8px;
             margin-top: 4px;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
@@ -112,7 +113,7 @@
         }
 
         .participant-option:hover {
-            background: #c4c4d1;
+            background: #f0f4f8;
         }
 
         .participant-option input {
@@ -131,16 +132,16 @@
         .selected-participants {
             margin-top: 8px;
             font-size: 0.9rem;
-            color: #218d1b;
+            color: #555;
         }
 
         .tab {
-            border: 0px solid var(--line);
-            background: #00943a;
+            border: 1px solid var(--line);
+            background: #fff;
             border-radius: 9px;
             padding: 10px 15px;
             font-weight: 700;
-            color: #fefefe;
+            color: #344054;
             cursor: pointer;
         }
 
@@ -208,7 +209,7 @@
         }
 
         .sectionhead {
-            background: #c1bebe;
+            background: #f9fafc;
             padding: 13px 17px;
             border-bottom: 1px solid var(--line);
             font-weight: 700;
@@ -230,10 +231,10 @@
         textarea {
             font: inherit;
             width: 100%;
-            border: 1px solid #000000;
+            border: 1px solid #cbd3df;
             border-radius: 7px;
             padding: 11px 12px;
-            background: rgb(248, 247, 247);
+            background: #fff;
             color: var(--ink);
         }
 
@@ -420,7 +421,10 @@
 
             header {
                 padding: 16px;
+                flex-wrap: wrap;
             }
+
+            .auth-area { width: 100%; margin-left: 56px; }
 
             .panelbody {
                 padding: 15px;
@@ -490,19 +494,28 @@
 </head>
 <body>
 <header>
- 
-  <div class="logo">
-    <img src="logo.png" alt="Logo">
+  <div class="logo">A</div>
+  <div class="brand"><h1>After-Action Report Builder</h1><p>Event documentation · Participants · Community-service hours</p></div>
+  <div id="authArea" class="auth-area">
+    <span id="authStatus">Sign in to access shared reports.</span>
+    <button class="btn secondary" id="signInBtn" type="button">Sign in with Google</button>
+    <button class="btn secondary hidden" id="signOutBtn" type="button">Sign out</button>
   </div>
- 
-  <div><h1>After-Action Report Maker</h1><p>Event Info · Participants · Community-service hours</p></div>
 </header>
 <nav aria-label="Main navigation">
   <button class="tab active" id="newTab" type="button">＋ New report</button>
   <button class="tab" id="historyTab" type="button">▤ Report history <span id="historyCount"></span></button>
 </nav>
 <main>
-  <section id="editorView">
+  <section id="authGate" class="panel">
+    <div class="panelhead"><h3>Welcome to the AAR Maker</h3></div>
+    <div class="panelbody">
+      <p>Sign in with an authorized Google account to create, view, and manage shared After-Action Reports.</p>
+      <button class="btn primary" type="button" id="gateSignInBtn">Sign in with Google</button>
+      <p class="small">Reports are shared with authenticated users permitted by the database security rules.</p>
+    </div>
+  </section>
+  <section id="editorView" class="hidden">
     <div class="layout">
       <div class="panel">
         <div class="panelhead"><h3 id="formTitle">New report</h3></div>
@@ -514,22 +527,22 @@
                 <div class="field">
                   <label for="template">Event type *</label>
                   <select id="template" required>
-                    <option value="community">Community Service</option>
-                    <option value="football">Football Game</option>
-                    <option value="njrotc">Color Guard</option>
-                    <option value="competition">Environmental Service</option>
-                    <option value="general">School Support</option>
+                    <option value="community">Community service</option>
+                    <option value="football">Football game / sports event</option>
+                    <option value="njrotc">NJROTC activity / detail</option>
+                    <option value="competition">Competition / meet</option>
+                    <option value="general">General event</option>
                   </select>
                 </div>
                   
                 <div class="field">
                   <label for="preparedBy">Report made by *</label>
-                 <input id="preparedBy" required placeholder="Type a name">
+                 <input id="preparedBy" required placeholder="Stary by typing a name">
                 </div>
                   
                 <div class="field">
                   <label for="eventName">Event name *</label>
-                  <input id="eventName" required placeholder="ex. Church Food Drive">
+                  <input id="eventName" required placeholder="e.g., Community food drive">
                 </div>
                 <div class="twocol">
                   <div class="field">
@@ -538,7 +551,7 @@
                   </div>
                   <div class="field">
                     <label for="location">Location</label>
-                    <input id="location" placeholder="Meeting Location">
+                    <input id="location" placeholder="Venue or meeting point">
                   </div>
                 </div>
               </div>
@@ -548,11 +561,11 @@
               <div class="sectionhead">2. Participant information</div>
               <div class="sectionbody">
                 <div class="field"><label>Participants</label><div class="cadet-dropdown" data-id="participants" data-placeholder="Search participants..."></div></div>
-                <div class="field"><label>Missing participants</label><div class="cadet-dropdown" data-id="missingParticipants" data-placeholder="Search absent participants..."></div></div>
+                <div class="field"><label>Missing participants</label><div class="cadet-dropdown" data-id="missingParticipants" data-placeholder="Search absent cadets..."></div></div>
                 <div class="field"><label>Extra participants</label><div class="cadet-dropdown" data-id="extraParticipants" data-placeholder="Search additional participants..."></div></div>
                 <div class="field"><label>Participants who left early</label><div class="cadet-dropdown" data-id="leavingParticipants" data-placeholder="Search participants who left early..."></div></div>
                 <div class="field">
-                  <label for="serviceCadets">Number of participating people</label>
+                  <label for="serviceCadets">Number of participating cadets</label>
                   <input id="serviceCadets" type="number" min="0" step="1" value="0">
                   <div class="hint">Enter the number of cadets whose service time is being counted.</div>
                 </div>
@@ -589,7 +602,7 @@
               <button class="btn secondary" type="button" id="downloadPdfBtn">Download PDF</button>
               <button class="btn secondary" type="button" id="clearBtn">Clear form</button>
             </div>
-            <p class="small">Reports are saved in this browser on this device. Clearing browser site data may remove them.</p>
+            <p class="small">Reports are submitted to the shared unit database. You can edit or delete your own reports.</p>
           </form>
         </div>
       </div>
@@ -597,27 +610,58 @@
   </section>
 
   <section id="historyView" class="hidden">
-    <div class="hero"><h2>Report history</h2><p>Browse, reopen, print, or remove reports saved in this browser.</p></div>
+    <div class="hero"><h2>Shared report history</h2><p>Browse reports submitted by the unit. New submissions and changes appear automatically.</p></div>
     <div class="panel"><div class="panelbody">
       <div class="twocol" style="margin-bottom:18px">
-        <div><label for="searchHistory">Search reports</label><input id="searchHistory" placeholder="Search event, type, hours..."></div>
+        <div><label for="searchHistory">Search reports</label><input id="searchHistory" placeholder="Search event, author, location…"></div>
         <div><label for="filterHistory">Filter by event type</label>
           <select id="filterHistory">
             <option value="">All event types</option>
-            <option value="community">Community service</option><option value="football">Football Game</option>
-            <option value="njrotc">Color Guard</option><option value="competition">Environmental Service</option><option value="general">School Support</option>
+            <option value="community">Community service</option><option value="football">Football / sports</option>
+            <option value="njrotc">NJROTC activity</option><option value="competition">Competition / meet</option><option value="general">General event</option>
           </select>
         </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+        <button class="btn secondary" id="importLegacyBtn" type="button">Import reports from this browser</button>
+        <span class="small" id="syncStatus" aria-live="polite">Waiting for connection…</span>
       </div>
       <div id="historyList"></div>
     </div></div>
   </section>
 </main>
-<footer>After-Action Report Maker · Website designed by c/PO2 Olguin </footer>
+<footer>After-Action Report Builder · Shared unit report system</footer>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 const STORAGE_KEY = 'aarBuilderReportsV1';
+
+// Replace every value below with the Web App configuration from Firebase Console.
+const firebaseConfig = {
+    apiKey: "AIzaSyD47bERBBZAn44k-v6eBy_k1qddpIY7Xmw",
+    authDomain: "njrotc-aar-maker.firebaseapp.com",
+    projectId: "njrotc-aar-maker",
+    storageBucket: "njrotc-aar-maker.firebasestorage.app",
+    messagingSenderId: "1047780083526",
+    appId: "1:1047780083526:web:3e78889d2344bcade68747"
+};
+
+// Optional: enter the part after @ for your approved school email domain.
+// Example: 'students.example.edu'. Leave blank to rely on Firestore rules only.
+const ALLOWED_EMAIL_DOMAIN = 'students.cobbk12.org';
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const reportsCollection = db.collection('aarReports');
+const googleProvider = new firebase.auth.GoogleAuthProvider();
+let currentUser = null;
+let sharedReports = [];
+let stopReportsListener = null;
+let authReady = false;
 const templateNames = {
   community: 'Community service', football: 'Football game / sports event',
   njrotc: 'NJROTC activity / detail', competition: 'Competition / meet', general: 'General event'
@@ -844,11 +888,68 @@ function calculateServiceHours() {
 ['serviceCadets','serviceDuration','additionalHours'].forEach(id => $(id).addEventListener('input', calculateServiceHours));
 
 function getReports() {
-  try { const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); return Array.isArray(value) ? value : []; }
-  catch { return []; }
+  return sharedReports;
 }
-function setReports(reports) { localStorage.setItem(STORAGE_KEY, JSON.stringify(reports)); updateCount(); }
-function updateCount() { const count = getReports().length; $('historyCount').textContent = count ? `(${count})` : ''; }
+
+function updateCount() {
+  const count = sharedReports.length;
+  $('historyCount').textContent = count ? `(${count})` : '';
+}
+
+function startReportsListener() {
+  if (stopReportsListener) stopReportsListener();
+  $('syncStatus').textContent = 'Connecting to shared reports…';
+  stopReportsListener = reportsCollection.orderBy('updatedAt', 'desc').onSnapshot(snapshot => {
+    sharedReports = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
+    updateCount();
+    $('syncStatus').textContent = `Live · ${sharedReports.length} report${sharedReports.length === 1 ? '' : 's'}`;
+    if (!$('historyView').classList.contains('hidden')) renderHistory();
+  }, error => {
+    console.error('Firestore listener error:', error);
+    $('syncStatus').textContent = 'Sync error. Check database rules and connection.';
+  });
+}
+
+async function importLegacyReports() {
+  if (!currentUser) return alert('Sign in before importing reports.');
+  let oldReports = [];
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    oldReports = Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    console.error(error);
+    return alert('The saved reports in this browser could not be read.');
+  }
+  if (!oldReports.length) return alert('There are no older browser-saved reports to import.');
+  if (!confirm(`Import ${oldReports.length} report(s) from this browser into the shared database?`)) return;
+  try {
+    // Firestore batches are limited to 500 writes.
+    for (let start = 0; start < oldReports.length; start += 450) {
+      const batch = db.batch();
+      oldReports.slice(start, start + 450).forEach((report, index) => {
+        const originalId = String(report.id || `${Date.now()}_${start + index}`);
+        const safeId = originalId.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 100);
+        const ref = reportsCollection.doc(`import_${safeId}`);
+        const { id: oldId, ...cleanReport } = report;
+        batch.set(ref, {
+          ...cleanReport,
+          ownerUid: currentUser.uid,
+          createdByName: report.createdByName || report.preparedBy || currentUser.displayName || currentUser.email,
+          createdAt: report.createdAt || new Date().toISOString(),
+          updatedAt: report.updatedAt || new Date().toISOString(),
+          importedFromBrowser: true
+        });
+      });
+      await batch.commit();
+    }
+    localStorage.removeItem(STORAGE_KEY);
+    alert('Your older reports were imported. They are now available in the shared history.');
+  } catch (error) {
+    console.error('Import failed:', error);
+    alert('Import failed. Your original browser-saved reports have been kept. Check the Firebase rules and try again.');
+  }
+}
+
 function collect() {
   calculateServiceHours();
   const data = {};
@@ -862,6 +963,10 @@ function collect() {
   return data;
 }
 function fill(data) {
+  if (!currentUser || data.ownerUid !== currentUser.uid) {
+    alert('You can only edit reports that you submitted.');
+    return;
+  }
   editingId = data.id || null;
   $('aarForm').reset();
   Object.keys(data).forEach(id => { const el = $(id); if (el && el.type !== 'hidden') el.value = data[id] ?? ''; });
@@ -881,43 +986,77 @@ function clearForm() {
   calculateServiceHours();
 }
 function switchView(which) {
+  if (!currentUser) return;
   const history = which === 'history';
-  $('editorView').classList.toggle('hidden', history); $('historyView').classList.toggle('hidden', !history);
-  $('newTab').classList.toggle('active', !history); $('historyTab').classList.toggle('active', history);
+  $('editorView').classList.toggle('hidden', history);
+  $('historyView').classList.toggle('hidden', !history);
+  $('newTab').classList.toggle('active', !history);
+  $('historyTab').classList.toggle('active', history);
   if (history) renderHistory();
-  window.scrollTo({top:0, behavior:'smooth'});
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-function saveReport() {
+
+async function saveReport() {
+  if (!currentUser) return alert('Sign in before submitting a report.');
   if (!$('aarForm').reportValidity()) return;
-  const data = collect(), reports = getReports(), now = new Date().toISOString();
-  if (editingId) {
-    const index = reports.findIndex(report => report.id === editingId);
-    if (index >= 0) reports[index] = {...reports[index], ...data, updatedAt:now};
-    else reports.unshift({...data, id:editingId, createdAt:now, updatedAt:now});
-  } else {
-    data.id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
-    data.createdAt = now; data.updatedAt = now; reports.unshift(data); editingId = data.id;
+  const data = collect();
+  const now = new Date().toISOString();
+  try {
+    if (editingId) {
+      const existing = sharedReports.find(report => report.id === editingId);
+      if (!existing || existing.ownerUid !== currentUser.uid) {
+        alert('You can only edit reports that you submitted.');
+        return;
+      }
+      await reportsCollection.doc(editingId).update({ ...data, updatedAt: now });
+      $('formTitle').textContent = 'Report updated';
+      alert('Your report was updated and shared.');
+    } else {
+      const newRef = reportsCollection.doc();
+      await newRef.set({
+        ...data,
+        ownerUid: currentUser.uid,
+        createdByName: currentUser.displayName || currentUser.email,
+        createdAt: now,
+        updatedAt: now
+      });
+      editingId = newRef.id;
+      $('formTitle').textContent = 'Report submitted';
+      alert('Your report was submitted to the shared database.');
+    }
+  } catch (error) {
+    console.error('Save failed:', error);
+    alert('The report could not be saved. Check your connection and Firebase security rules. Your form contents are still here.');
   }
-  setReports(reports); $('formTitle').textContent = 'Report saved'; alert('Report saved in this browser.');
 }
+
 function renderHistory() {
-  const query = $('searchHistory').value.toLowerCase(), filter = $('filterHistory').value;
-  const reports = getReports().filter(r => (!filter || r.template === filter) &&
-    JSON.stringify([r.eventName,r.preparedBy,r.location,templateNames[r.template],r.participants,r.missingParticipants,r.extraParticipants]).toLowerCase().includes(query))
-    .sort((a,b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
-  $('historyList').innerHTML = reports.length ? reports.map(r => `
-    <article class="historyitem">
-      <h3>${esc(r.eventName || 'Untitled event')}</h3>
-      <div class="meta">${esc(templateNames[r.template] || 'Event')} · ${esc(r.eventDate || 'No date')} · Prepared by ${esc(r.preparedBy || 'Not specified')} ${r.location ? '· ' + esc(r.location) : ''} · ${esc(r.totalServiceHours ?? 0)} community-service hours</div>
-      <div class="historyactions">
-        <button class="btn secondary" data-action="open" data-id="${esc(r.id)}">Open / edit</button>
-        <button class="btn secondary" data-action="pdf" data-id="${esc(r.id)}">Print</button>
-        <button class="btn secondary" data-action="download" data-id="${esc(r.id)}">Download PDF</button>
-        <button class="btn danger" data-action="delete" data-id="${esc(r.id)}">Delete</button>
-      </div>
-    </article>`).join('') : '<div class="empty"><strong>No reports found</strong>Create and save a report to see it here.</div>';
+  if (!currentUser) return;
+  const query = $('searchHistory').value.toLowerCase();
+  const filter = $('filterHistory').value;
+  const reports = getReports().filter(r =>
+    (!filter || r.template === filter) &&
+    JSON.stringify([r.eventName, r.preparedBy, r.createdByName, r.location, templateNames[r.template], r.participants, r.missingParticipants, r.extraParticipants]).toLowerCase().includes(query)
+  ).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+
+  $('historyList').innerHTML = reports.length ? reports.map(r => {
+    const isOwner = r.ownerUid === currentUser.uid;
+    const date = r.updatedAt ? new Date(r.updatedAt).toLocaleString() : 'Date unavailable';
+    return `
+      <article class="historyitem">
+        <h3>${esc(r.eventName || 'Untitled event')}</h3>
+        <div class="meta">${esc(templateNames[r.template] || 'Event')} · ${esc(r.eventDate || 'No date')} · Submitted by ${esc(r.createdByName || r.preparedBy || 'Unknown')} · ${esc(r.totalServiceHours ?? 0)} community-service hours · Updated ${esc(date)}</div>
+        <div class="historyactions">
+          ${isOwner ? `<button class="btn secondary" data-action="open" data-id="${esc(r.id)}">Open / edit</button>` : `<button class="btn secondary" data-action="view" data-id="${esc(r.id)}">View report</button>`}
+          <button class="btn secondary" data-action="pdf" data-id="${esc(r.id)}">Print</button>
+          <button class="btn secondary" data-action="download" data-id="${esc(r.id)}">Download PDF</button>
+          ${isOwner ? `<button class="btn danger" data-action="delete" data-id="${esc(r.id)}">Delete</button>` : ''}
+        </div>
+      </article>`;
+  }).join('') : '<div class="empty"><strong>No reports found</strong>Submit an AAR to add the first shared report.</div>';
   updateCount();
 }
+
 function printReport(data) {
   const win = window.open('', '_blank');
   if (!win) { alert('Please allow pop-ups to print the report.'); return; }
@@ -1061,7 +1200,6 @@ $('clearBtn').addEventListener('click', () => {
   if (confirm('Clear the current form? Unsaved changes will be lost.')) clearForm();
 });
 $('newTab').addEventListener('click', () => {
-  // Confirm before replacing the current report, including an unsaved draft.
   if (!confirm('Create a new report and discard the current report? Any unsaved changes will be lost.')) return;
   clearForm();
   switchView('new');
@@ -1069,17 +1207,59 @@ $('newTab').addEventListener('click', () => {
 $('historyTab').addEventListener('click', () => switchView('history'));
 $('searchHistory').addEventListener('input', renderHistory);
 $('filterHistory').addEventListener('change', renderHistory);
-$('historyList').addEventListener('click', event => {
-  const button = event.target.closest('button[data-action]'); if (!button) return;
-  const report = getReports().find(item => item.id === button.dataset.id); if (!report) return;
-  if (button.dataset.action === 'open') fill(report);
-  else if (button.dataset.action === 'pdf') printReport(report);
-  else if (button.dataset.action === 'download') downloadReportPdf(report);
-  else if (button.dataset.action === 'delete' && confirm(`Delete "${report.eventName}"? This cannot be undone.`)) {
-    setReports(getReports().filter(item => item.id !== report.id)); renderHistory();
+$('importLegacyBtn').addEventListener('click', importLegacyReports);
+
+async function signIn() {
+  try {
+    await auth.signInWithPopup(googleProvider);
+  } catch (error) {
+    console.error('Sign-in failed:', error);
+    if (error.code === 'auth/popup-blocked') {
+      alert('Your browser blocked the sign-in popup. Allow popups for this site and try again.');
+    } else if (error.code !== 'auth/popup-closed-by-user') {
+      alert('Google sign-in failed: ' + (error.message || error.code || 'Unknown error'));
+    }
+  }
+}
+$('signInBtn').addEventListener('click', signIn);
+$('gateSignInBtn').addEventListener('click', signIn);
+$('signOutBtn').addEventListener('click', () => auth.signOut());
+
+auth.onAuthStateChanged(user => {
+  authReady = true;
+  if (user && ALLOWED_EMAIL_DOMAIN) {
+    const emailDomain = (user.email || '').split('@').pop().toLowerCase();
+    if (emailDomain !== ALLOWED_EMAIL_DOMAIN.toLowerCase()) {
+      auth.signOut();
+      alert('This Google account is not authorized for this AAR Maker.');
+      return;
+    }
+  }
+  currentUser = user;
+  if (user) {
+    $('authGate').classList.add('hidden');
+    $('signInBtn').classList.add('hidden');
+    $('signOutBtn').classList.remove('hidden');
+    $('authStatus').textContent = user.displayName || user.email || 'Signed in';
+    $('editorView').classList.remove('hidden');
+    startReportsListener();
+    switchView('new');
+  } else {
+    if (stopReportsListener) { stopReportsListener(); stopReportsListener = null; }
+    sharedReports = [];
+    editingId = null;
+    $('authGate').classList.remove('hidden');
+    $('editorView').classList.add('hidden');
+    $('historyView').classList.add('hidden');
+    $('signInBtn').classList.remove('hidden');
+    $('signOutBtn').classList.add('hidden');
+    $('authStatus').textContent = 'Sign in to access shared reports.';
+    $('syncStatus').textContent = 'Not connected';
+    updateCount();
   }
 });
-calculateServiceHours(); updateCount();
+
+calculateServiceHours();
 </script>
 </body>
 </html>
