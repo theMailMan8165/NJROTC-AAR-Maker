@@ -1047,6 +1047,53 @@ async function saveReport() {
   }
 }
 
+
+// Handle buttons rendered dynamically in the shared report history.
+$('historyList').addEventListener('click', async event => {
+  const button = event.target.closest('button[data-action][data-id]');
+  if (!button) return;
+
+  const { action, id } = button.dataset;
+  const report = sharedReports.find(item => item.id === id);
+  if (!report) {
+    alert('This report is no longer available. Refresh the history and try again.');
+    return;
+  }
+
+  if (action === 'open') {
+    fill(report);
+    return;
+  }
+
+  if (action === 'view' || action === 'pdf') {
+    printReport(report);
+    return;
+  }
+
+  if (action === 'download') {
+    downloadReportPdf(report);
+    return;
+  }
+
+  if (action === 'delete') {
+    if (!currentUser || report.ownerUid !== currentUser.uid) {
+      alert('You can only delete reports that you submitted.');
+      return;
+    }
+    if (!confirm(`Delete the report "${report.eventName || 'Untitled event'}"? This cannot be undone.`)) return;
+
+    button.disabled = true;
+    try {
+      await reportsCollection.doc(id).delete();
+      alert('The report was deleted.');
+    } catch (error) {
+      console.error('Delete failed:', error);
+      alert('The report could not be deleted. Check your connection and Firebase security rules.');
+      button.disabled = false;
+    }
+  }
+});
+
 function renderHistory() {
   if (!currentUser) return;
   const query = $('searchHistory').value.toLowerCase();
@@ -1101,6 +1148,7 @@ function printReport(data) {
     .total{color:#198754;font-size:18px} @media print{body{margin:15mm}}
   </style></head><body>${body}<script>window.onload=()=>window.print();<\/script></body></html>`);
   win.document.close();
+  win.focus();
 }
 
 function downloadReportPdf(data) {
